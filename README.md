@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# washr
+# washr <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
 
 <!-- badges: start -->
 
@@ -62,7 +62,10 @@ step, in the order you run them:
 - `setup_readme()` writes the README from the template.
 - `setup_website()` writes the pkgdown configuration and builds the
   site.
-- `use_brand()` installs the openwashdata brand for the site.
+- `update_website()` brings an existing pkgdown configuration up to date
+  with the template.
+- `use_brand()` installs the openwashdata brand and the logo for the
+  site and the README.
 - `update_citation()` writes the citation files, with the DOI once there
   is one, and the `.zenodo.json` that files the release on Zenodo as a
   dataset.
@@ -89,7 +92,7 @@ The [Get
 started](https://openwashdata.github.io/washr/articles/washr.html) page
 walks through the workflow in order, and the
 [Reference](https://openwashdata.github.io/washr/reference/index.html)
-page documents each function. The [publishing
-guide](https://openwashdata.github.io/fair-publishing/)
-covers the same steps with more explanation and the parts outside R,
-such as the GitHub repository and the Zenodo release.
+page documents each function. The [FAIR Data Publishing
+guide](https://openwashdata.github.io/fair-publishing/) covers the same
+steps with more explanation and the parts outside R, such as the GitHub
+repository and the Zenodo release.

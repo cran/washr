@@ -455,7 +455,11 @@ the dataset from <code>DESCRIPTION</code>, the dictionary, the citation
 file and the files in <code>inst/extdata</code>, and writes it as
 JSON-LD into <code>pkgdown/templates/in-header.html</code>. The website
 build embeds it in the head of every page, where dataset search engines
-read it.</p>
+read it. The same JSON-LD goes to
+<code>pkgdown/assets/metadata.jsonld</code>, which the build copies to
+the root of the site, so the metadata also has its own address,
+<code>&lt;site&gt;/metadata.jsonld</code>. The README links it in the
+Citation section once the package names its site.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">update_metadata</span>()</span></code></pre></div>
 <p>The function ends with the fields it could not fill and where to fill
 them. Nothing is edited by hand: change the source and run it again.
@@ -465,7 +469,7 @@ This function is experimental; its output shape may still change.</p>
 <h2>7. Write the README</h2>
 <p><code>setup_readme()</code> writes <code>README.Rmd</code> from the
 openwashdata template, with the installation instructions, the download
-table, and a section for the first data object. With
+table, and a section per data object. With
 <code>has_example = TRUE</code> it adds an Example section with a
 scaffold for a first plot.</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">setup_readme</span>(<span class="at">has_example =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
@@ -477,21 +481,36 @@ render it:</p>
 <h2>8. Build the website</h2>
 <p><code>setup_website()</code> writes <code>_pkgdown.yml</code> from
 the openwashdata template and builds the site into <code>docs/</code>.
-The template sets the Pages URL, the analytics header, the funding
-sidebar, and a reference index with one entry per data object.</p>
+The template sets the Pages URL, the analytics header, a link to
+openwashdata.org in the navbar, the funding and the openwashdata blocks
+of the sidebar, a footer that names the washr version and the publisher
+(“Package built with washr 1.2.1.” and “Published by openwashdata, a
+project of Global Health Engineering at ETH Zurich.”), and a reference
+index with one entry per data object.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">setup_website</span>()</span></code></pre></div>
 <p>Running it again keeps your <code>_pkgdown.yml</code> and rebuilds
 the site. <code>docs/</code> is committed and served by GitHub Pages;
 when the package deploys through a pkgdown GitHub Actions workflow
 instead, the function leaves <code>docs/</code> ignored.</p>
+<p><code>update_website()</code> brings an existing
+<code>_pkgdown.yml</code> up to date after a washr release: it adds what
+the template has gained, refreshes the washr version in the footer, and
+keeps the reference index, your hand edits and the comments. A current
+file is left untouched. <code>update_description()</code> refreshes the
+version line on its own.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">update_website</span>()</span></code></pre></div>
 <p><code>use_brand()</code> installs the openwashdata brand, the fonts
 and colors of the site, from the latest release of the central brand
-repository and wires <code>_pkgdown.yml</code> to it. It records the
-release it installed in <code>DESCRIPTION</code> as
-<code>Config/washr/brand</code>. Run it once after
-<code>setup_website()</code>, and again after a new brand release; a run
-with no new release changes nothing.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">use_brand</span>()</span></code></pre></div>
+repository and wires <code>_pkgdown.yml</code> to it. It installs the
+small logo of the brand as the package logo, which the site shows beside
+the title and the README shows on GitHub (with its white counterpart on
+the dark theme of the site), and it sets the social preview of the brand
+as the Open Graph image of the site, so a shared link shows the
+openwashdata image. It records the release it installed in
+<code>DESCRIPTION</code> as <code>Config/washr/brand</code>. Run it once
+after <code>setup_website()</code>, and again after a new brand release;
+a run with no new release changes nothing.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">use_brand</span>()</span></code></pre></div>
 <p>Branded PDF and Word reports about the package use the openwashdata
 Quarto extension, <a href="https://github.com/openwashdata/quarto-owd">quarto-owd</a>, with
 the formats <code>owd-typst</code> and <code>owd-docx</code>. Install it
@@ -508,16 +527,16 @@ second brand copy is needed. Add <code>^_extensions$</code> to
 the first release so the files exist, then again with the DOI once the
 release is deposited on Zenodo; the guide describes the Zenodo
 steps.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">update_citation</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">update_citation</span>()</span></code></pre></div>
 <p>Before you create the release, run
 <code>check_publication_readiness()</code>. It reads the package and
 reports, item by item, what is in place and what is missing, and for
 every gap it names the step that closes it. It writes nothing, so run it
 as often as you like.</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">check_publication_readiness</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">check_publication_readiness</span>()</span></code></pre></div>
 <p>After the Zenodo release, run <code>update_citation()</code> once
 more with the DOI:</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">update_citation</span>(<span class="at">doi =</span> <span class="st">&quot;10.5281/zenodo.11185699&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">update_citation</span>(<span class="at">doi =</span> <span class="st">&quot;10.5281/zenodo.11185699&quot;</span>)</span></code></pre></div>
 <p>With a DOI the function also adds the DOI badge to the README and
 rebuilds it and the site. A later run without the DOI keeps the DOI on
 file. Run <code>update_metadata()</code> once more after that, so the
@@ -527,6 +546,65 @@ metadata carries the DOI as well.</p>
 GitHub release and takes the resource type (Dataset), the community, the
 creators and the license from it. Commit the file before you create the
 release. <code>update_zenodo_json()</code> writes it on its own.</p>
+<p>Once the DOI is on file, <code>data_availability_statement()</code>
+drafts the text for the authors of an article that uses the data: the
+reference list entry in APA style, the data availability statement and
+the in-text citation. Name the data the article uses with
+<code>subject</code>; when some data was left out of the package, write
+one sentence that says what and why into
+<code>Config/washr/withheld</code> in <code>DESCRIPTION</code>, and the
+statement ends with it.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">data_availability_statement</span>(<span class="at">subject =</span> <span class="st">&quot;The household survey data&quot;</span>)</span></code></pre></div>
+</div>
+<div id="versions-after-the-release" class="section level2">
+<h2>10. Versions after the release</h2>
+<p>The version and the DOI of a release identify the data someone cites.
+The version of a data package therefore changes only when the data, or
+the meaning of the data, change:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Columns renamed or removed, the structure breaks</td>
+<td>major</td>
+</tr>
+<tr class="even">
+<td>New data, rows or variables</td>
+<td>minor</td>
+</tr>
+<tr class="odd">
+<td>Corrected values, or a documentation fix that changes how the data
+are read (unit, variable description, dictionary)</td>
+<td>patch</td>
+</tr>
+<tr class="even">
+<td>Website, articles, styling, CI, wording that does not change the
+meaning</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Work on the website or the documentation stays on the release version
+and can reach the main branch without a new release. The first commit
+that changes the data or their meaning sets the development version:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_dev_version</span>()</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a><span class="fu">update_citation</span>(<span class="at">build =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a><span class="fu">update_metadata</span>()</span></code></pre></div>
+<p><code>check_publication_readiness()</code> reports when
+<code>data/</code>, <code>inst/extdata/</code> or
+<code>data-raw/dictionary.csv</code> differ from the tag of the release
+while the version still names that release. A change of meaning outside
+these files, for example in the description of a dataset in
+<code>R/</code>, is not detected; the reviewer decides on it.</p>
 </div>
 <div id="running-steps-again" class="section level2">
 <h2>Running steps again</h2>
@@ -535,22 +613,30 @@ writes only what changed. The two exceptions stop instead of
 overwriting: <code>setup_dictionary()</code> when the dictionary exists
 (run <code>update_dictionary()</code> instead, which keeps what you
 wrote), and <code>setup_readme()</code> when <code>README.Rmd</code>
-exists (pass <code>force = TRUE</code> to replace it). A full second run
-of the other steps on an unchanged package changes no file.</p>
+exists (pass <code>force = TRUE</code> to replace it).
+<code>setup_website()</code> keeps an existing
+<code>_pkgdown.yml</code>; <code>update_website()</code> is the function
+that changes it. A full second run of the other steps on an unchanged
+package changes no file.</p>
 </div>
 <div id="more-than-one-dataset" class="section level2">
 <h2>More than one dataset</h2>
-<p>The processing script and the README template are written for one
-dataset that carries the name of the package. A package can hold more.
-In <code>data-raw/data_processing.R</code>, repeat the export block for
-each data frame, so each one is saved with
-<code>usethis::use_data()</code> and exported to
-<code>inst/extdata/</code>. <code>setup_dictionary()</code>,
-<code>setup_roxygen()</code>, <code>setup_website()</code> and
-<code>update_metadata()</code> cover every data object in
-<code>data/</code> on their own. <code>setup_readme()</code> documents
-the first one, so add a section per further data object to
-<code>README.Rmd</code> by hand.</p>
+<p>A package can hold more than one dataset. Name them when you write
+the processing script:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">setup_rawdata</span>(<span class="at">datasets =</span> <span class="fu">c</span>(<span class="st">&quot;trips&quot;</span>, <span class="st">&quot;trucks&quot;</span>))</span></code></pre></div>
+<p>The export block of <code>data-raw/data_processing.R</code> then has
+one <code>usethis::use_data()</code> line per dataset and exports each
+of them to <code>inst/extdata/</code> as CSV and XLSX in one loop over
+the names. Without <code>datasets</code>, the script exports one dataset
+named after the package, through the same loop.
+<code>setup_dictionary()</code>, <code>setup_roxygen()</code>,
+<code>setup_website()</code> and <code>update_metadata()</code> cover
+every data object in <code>data/</code> on their own, and so does
+<code>setup_readme()</code>: it writes one data section per object, in
+alphabetical order, or for the objects named in its own
+<code>datasets</code> argument, in that order. It warns about an object
+that has no rows in the dictionary yet, because the table of its
+variables would stay empty.</p>
 </div>
 <div id="publishing-outside-openwashdata" class="section level2">
 <h2>Publishing outside openwashdata</h2>
@@ -559,7 +645,7 @@ of them lives in <code>DESCRIPTION</code>, so another group publishes
 with its own values by editing that file. Nothing else has to
 change.</p>
 <p>Start by naming your GitHub organisation, once:</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">update_description</span>(<span class="at">github_user =</span> <span class="st">&quot;https://github.com/yourorg&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">update_description</span>(<span class="at">github_user =</span> <span class="st">&quot;https://github.com/yourorg&quot;</span>)</span></code></pre></div>
 <p>From then on the organisation, the repository URL, the license and
 the people are read from the standard <code>DESCRIPTION</code> fields
 (<code>URL</code>, <code>License</code>, <code>Authors@R</code>), and
@@ -608,6 +694,37 @@ DOI badge</td>
 <code>yourorg/brand</code>, or <code>none</code></td>
 </tr>
 <tr class="even">
+<td><code>Config/washr/publisher</code></td>
+<td>the publisher sentence in the footer of the site</td>
+<td>your sentence, Markdown allowed, or <code>none</code></td>
+</tr>
+<tr class="odd">
+<td><code>Config/washr/home</code></td>
+<td>the website of your group: the navbar link, the line under the
+README badges, the publisher url in the metadata</td>
+<td>the URL, or <code>none</code></td>
+</tr>
+<tr class="even">
+<td><code>Config/washr/catalog</code></td>
+<td>the data catalogue named in the metadata</td>
+<td>the URL of your catalogue, or <code>none</code></td>
+</tr>
+<tr class="odd">
+<td><code>Config/washr/community</code></td>
+<td>the text of the community block in the sidebar of the site</td>
+<td>your text, Markdown allowed, or <code>none</code></td>
+</tr>
+<tr class="even">
+<td><code>Config/washr/parent-organizations</code></td>
+<td>the organisations above the publisher in the metadata
+(<code>parentOrganization</code>), nearest first; a
+<code>https://ror.org/</code> URL becomes the ROR identifier</td>
+<td><code>Name &lt;url&gt;</code> entries separated by semicolons, such
+as
+<code>Your Institute &lt;https://ror.org/...&gt;; Your University &lt;https://ror.org/...&gt;</code>,
+or <code>none</code></td>
+</tr>
+<tr class="odd">
 <td><code>Config/washr/pages-domain</code></td>
 <td>the domain of the site</td>
 <td>only when the site is not served from
@@ -616,12 +733,13 @@ DOI badge</td>
 </tbody>
 </table>
 <p>For a package under another organisation,
-<code>update_description()</code> writes the funding, analytics,
-community and brand fields as <code>none</code> and lists them, because
-the openwashdata values would be wrong there. Edit them, then run the
-steps as above. A field that is set is never overwritten.
-<code>check_publication_readiness()</code> holds the package to these
-values.</p>
+<code>update_description()</code> writes the funding, analytics, Zenodo
+community, brand, publisher, website, catalogue, community and parent
+organisations fields as <code>none</code> and lists them, because the
+openwashdata values would be wrong there. The footer then names washr
+and nothing else. Edit them, then run the steps as above. A field that
+is set is never overwritten. <code>check_publication_readiness()</code>
+holds the package to these values.</p>
 <p>A license other than CC BY 4.0 is set in <code>License</code> before
 the first <code>update_description()</code>, for example with
 <code>usethis::use_cc0_license()</code> or another

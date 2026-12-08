@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# {{{packagename}}}
+# {{{packagename}}}{{#has_logo}} {{{logo_html}}}{{/has_logo}}
 
 <!-- badges: start -->
 
@@ -84,12 +84,18 @@ read_csv("data-raw/dictionary.csv") |>
 
 ## Data
 
+{{^multiple}}
 The package provides access to ...
+{{/multiple}}
+{{#multiple}}
+The package provides access to {{{n_datasets}}} datasets ...
+{{/multiple}}
 
 ```{r}
 library({{{packagename}}})
 ```
 
+{{#datasets}}
 ### {{{dataname}}}
 
 The dataset `{{{dataname}}}` contains data about ... It has
@@ -114,6 +120,7 @@ readr::read_csv("data-raw/dictionary.csv") |>
   kableExtra::scroll_box(height = "200px")
 ```
 
+{{/datasets}}
 {{#has_example}}
 ## Example
 
@@ -141,6 +148,10 @@ Data are available as
 
 ## Citation
 
+{{#has_home}}
+Published by {{{org}}}, <{{{home}}}>.
+
+{{/has_home}}
 ```{r, echo=FALSE, results='asis'}
 # How to cite in plain text, so the DOI and the version also reach readers
 # of README.md and the llms.txt that pkgdown builds from it.
@@ -168,6 +179,11 @@ if (!is.na(based_on)) {
 }
 ```
 
+{{#has_pages}}
+The schema.org metadata of the package, in machine readable form, are at
+[metadata.jsonld]({{{pages_url}}}metadata.jsonld).
+
+{{/has_pages}}
 Please cite this package using:
 
 ```{r}
